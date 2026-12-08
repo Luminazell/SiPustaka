@@ -1,17 +1,22 @@
 
-/* ==============================
-   SIPUSTAKA - MODERN NAVY THEME
-================================ */
+/* =====================================
+   SIPUSTAKA - MODERN NAVY 2.0
+===================================== */
 
 :root {
     --navy: #101D33;
-    --sidebar: #1E3557;
+    --sidebar: #1B3151;
     --primary: #426B9B;
+    --primary-light: #EAF1F9;
     --background: #F3F6FA;
     --white: #FFFFFF;
     --text: #263449;
     --muted: #8793A5;
-    --border: #E8EDF3;
+    --border: #E6EBF2;
+    --green: #239B70;
+    --orange: #D98A35;
+    --purple: #8064C5;
+    --shadow: 0 4px 18px rgba(16, 29, 51, 0.05);
 }
 
 * {
@@ -46,6 +51,7 @@ body {
     left: 0;
     top: 0;
     bottom: 0;
+    z-index: 1000;
 }
 
 .brand {
@@ -57,10 +63,10 @@ body {
 }
 
 .brand-icon {
-    width: 43px;
-    height: 43px;
+    width: 45px;
+    height: 45px;
     background: var(--primary);
-    border-radius: 13px;
+    border-radius: 14px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -103,13 +109,7 @@ body {
     gap: 13px;
     text-decoration: none;
     font-weight: 500;
-    transition: 0.2s;
-}
-
-.nav-link span {
-    font-size: 19px;
-    width: 22px;
-    text-align: center;
+    transition: all 0.2s ease;
 }
 
 .sidebar-nav .nav-link:hover,
@@ -122,6 +122,12 @@ body {
     box-shadow: inset 3px 0 #7FADE0;
 }
 
+.nav-link span {
+    font-size: 19px;
+    width: 22px;
+    text-align: center;
+}
+
 .sidebar-footer {
     margin-top: auto;
     border-top: 1px solid #31445F;
@@ -132,10 +138,11 @@ body {
 }
 
 .profile-avatar {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
     border-radius: 50%;
-    background: #426B9B;
+    background: var(--primary);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -150,6 +157,20 @@ body {
 .sidebar-footer small {
     color: #AAB9CE;
     font-size: 10px;
+}
+
+.sidebar-footer .nav-link {
+    color: #D5DFEC;
+    text-decoration: none;
+    font-size: 12px;
+    padding: 7px;
+    border-radius: 7px;
+    transition: 0.2s;
+}
+
+.sidebar-footer .nav-link:hover {
+    background: #263D5D;
+    color: white;
 }
 
 /* MAIN CONTENT */
@@ -202,7 +223,204 @@ body {
     padding: 32px 35px;
 }
 
+/* DASHBOARD WELCOME */
+
+.dashboard-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dashboard-welcome h2 {
+    font-size: 28px;
+    font-weight: 750;
+    color: var(--navy);
+    margin-bottom: 7px;
+}
+
+.dashboard-welcome p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 13px;
+}
+
+.current-date {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* STATISTIC CARDS */
+
+.dashboard-card {
+    height: 100%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(16, 29, 51, 0.09);
+}
+
+.dashboard-card .card-body {
+    padding: 22px;
+}
+
+.card-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.icon-blue {
+    background: #EAF1FC;
+    color: #426B9B;
+}
+
+.icon-green {
+    background: #E6F6EF;
+    color: var(--green);
+}
+
+.icon-orange {
+    background: #FFF2E5;
+    color: var(--orange);
+}
+
+.icon-purple {
+    background: #F0ECFA;
+    color: var(--purple);
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.dashboard-card h3 {
+    color: var(--navy);
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.dashboard-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* TRANSACTION TABLE */
+
+.dashboard-table-card {
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.dashboard-table-card .card-header {
+    background: var(--white);
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard-table-card .card-header h5 {
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.dashboard-table-card .card-header p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.dashboard-table-card .btn {
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dashboard-table-card .table {
+    font-size: 12px;
+}
+
+.dashboard-table-card .table thead th {
+    background: #F8FAFD;
+    color: #65748A;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.dashboard-table-card .table tbody td {
+    padding: 15px 18px;
+    color: var(--text);
+    border-bottom: 1px solid #EEF1F5;
+    vertical-align: middle;
+}
+
+.dashboard-table-card .table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dashboard-table-card .table tbody tr:hover {
+    background: #F8FAFD;
+}
+
+/* STATUS BADGES */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.status-borrowed {
+    background: #FFF2E5;
+    color: #C57A28;
+}
+
+.status-returned {
+    background: #E6F6EF;
+    color: #239B70;
+}
+
 /* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .page-content {
+        padding: 25px 22px;
+    }
+
+    .topbar {
+        padding: 18px 22px;
+    }
+}
 
 @media (max-width: 768px) {
     .sidebar {
@@ -217,8 +435,7 @@ body {
 
     .brand > div:last-child,
     .sidebar-label,
-    .nav-link:not(.active)::after,
-    .sidebar-footer > div:last-child {
+    .sidebar-footer > div:not(.profile-avatar) {
         display: none;
     }
 
@@ -234,6 +451,12 @@ body {
 
     .sidebar-footer {
         justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .sidebar-footer .nav-link {
+        display: none;
     }
 
     .main-content {
@@ -242,10 +465,38 @@ body {
     }
 
     .topbar {
-        padding: 18px;
+        padding: 16px;
     }
 
     .page-content {
         padding: 20px 15px;
+    }
+
+    .dashboard-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-welcome h2 {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar h5 {
+        font-size: 16px;
+    }
+
+    .topbar p {
+        font-size: 10px;
+    }
+
+    .topbar-right {
+        font-size: 10px;
+    }
+
+    .dashboard-table-card .card-header {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
