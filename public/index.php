@@ -1,5 +1,9 @@
 
 <?php
+
+require_once __DIR__ . '/../app/helpers/auth.php';
+
+requireLogin();
 require_once __DIR__ . '/../config/database.php';
 
 // Mengambil jumlah data dari database

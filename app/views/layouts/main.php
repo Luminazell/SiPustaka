@@ -53,12 +53,19 @@
         </nav>
 
         <div class="sidebar-footer">
-            <div class="profile-avatar">A</div>
-            <div>
-                <strong>Administrator</strong>
-                <small>Admin SiPustaka</small>
-            </div>
-        </div>
+    <div class="profile-avatar">A</div>
+
+    <div>
+        <strong>
+            <?= htmlspecialchars($_SESSION['nama_lengkap'] ?? 'Administrator') ?>
+        </strong>
+        <small>Admin SiPustaka</small>
+    </div>
+
+    <a href="/logout.php" class="nav-link" style="margin-left: auto;">
+        Logout
+    </a>
+</div>
     </aside>
 
     <main class="main-content">
@@ -70,7 +77,7 @@
 
             <div class="topbar-right">
                 <span class="status-dot"></span>
-                <span>Administrator</span>
+                <span><?= htmlspecialchars($_SESSION['nama_lengkap'] ?? 'Administrator') ?></span>
             </div>
         </header>
 
