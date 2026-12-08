@@ -1,10 +1,22 @@
 
+<?php
+$currentPage = basename($_SERVER['PHP_SELF']);
+
+$activeMenu = match ($currentPage) {
+    'buku.php' => 'buku',
+    'anggota.php' => 'anggota',
+    'sirkulasi.php' => 'sirkulasi',
+    'laporan.php' => 'laporan',
+    default => 'dashboard'
+};
+?>
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $title ?? 'SiPustaka' ?></title>
+    <title><?= htmlspecialchars($title ?? 'SiPustaka') ?></title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,25 +41,25 @@
         <div class="sidebar-label">MENU UTAMA</div>
 
         <nav class="sidebar-nav">
-            <a href="/index.php" class="nav-link active">
+            <a href="/index.php" class="nav-link <?= $activeMenu === 'dashboard' ? 'active' : '' ?>">
                 <span>▦</span> Dashboard
             </a>
 
-            <a href="/buku.php" class="nav-link">
+            <a href="/buku.php" class="nav-link <?= $activeMenu === 'buku' ? 'active' : '' ?>">
                 <span>▤</span> Data Buku
             </a>
 
-            <a href="/anggota.php" class="nav-link">
+            <a href="/anggota.php" class="nav-link <?= $activeMenu === 'anggota' ? 'active' : '' ?>">
                 <span>♙</span> Data Anggota
             </a>
 
-            <a href="/sirkulasi.php" class="nav-link">
+            <a href="/sirkulasi.php" class="nav-link <?= $activeMenu === 'sirkulasi' ? 'active' : '' ?>">
                 <span>⇄</span> Sirkulasi
             </a>
 
             <div class="sidebar-label mt-4">LAINNYA</div>
 
-            <a href="/laporan.php" class="nav-link">
+            <a href="/laporan.php" class="nav-link <?= $activeMenu === 'laporan' ? 'active' : '' ?>">
                 <span>▥</span> Laporan
             </a>
         </nav>
@@ -64,7 +76,7 @@
     <main class="main-content">
         <header class="topbar">
             <div>
-                <h5><?= $pageHeading ?? 'Dashboard' ?></h5>
+                <h5><?= htmlspecialchars($pageHeading ?? 'Dashboard') ?></h5>
                 <p>Selamat datang di sistem informasi perpustakaan.</p>
             </div>
 

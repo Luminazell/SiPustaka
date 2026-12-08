@@ -4,7 +4,7 @@ $host = '127.0.0.1';
 $port = '3307';
 $dbname = 'db_perpustakaan';
 $username = 'root';
-$password = ''; // Isi dengan password MySQL lokal masing-masing
+$password = ''; // Isi password MySQL lokal masing-masing
 
 try {
     $pdo = new PDO(
