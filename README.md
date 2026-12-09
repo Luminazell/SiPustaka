@@ -155,7 +155,7 @@ GitHub: https://github.com/Luminazell/SiPustaka
 | No. |     Nama Anggota      |     NIM     |                  Peran                 |
 |---|-------------------------|---------|---|
 | 1 | Muhammad Dava Desvilano | 25091397048 | Project Foundation & Integration       |
-| 2 | Nama Anggota 2 | 250913970 | Book, Member & Circulation Management |
+| 2 | Muhammad Alfaras Aditya Rizky | 250913970 | Book, Member & Circulation Management |
 | 3 | Vanhan Rheda Wardana | 25091397071 | Reporting & Documentation |
 
 
