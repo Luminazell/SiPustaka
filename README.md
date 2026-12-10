@@ -150,7 +150,7 @@ GitHub: https://github.com/Luminazell/SiPustaka
 
 ## Tim Pengembang
 
-### CodeCrafters
+### SiPustaka
 
 | No. |        Nama Anggota           |     NIM     |                  Peran                 |
 |-----|-------------------------------|-------------|----------------------------------------|
