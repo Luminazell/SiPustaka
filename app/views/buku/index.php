@@ -1,10 +1,12 @@
-
 <?php
 $totalBuku = count($daftarBuku);
 $keyword = $keyword ?? '';
+$tahunInput = $tahunInput ?? '';
+$tahunSetelah = $tahunSetelah ?? null;
 $totalStok = array_sum(array_column($daftarBuku, 'stok'));
 $totalTersedia = array_sum(array_column($daftarBuku, 'tersedia'));
 $totalDipinjam = array_sum(array_column($daftarBuku, 'sedang_dipinjam'));
+$adaFilter = ($keyword !== '' || $tahunSetelah !== null);
 ?>
 
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
@@ -106,34 +108,55 @@ $totalDipinjam = array_sum(array_column($daftarBuku, 'sedang_dipinjam'));
 
     <div class="card-body">
 
-        <!-- Form Pencarian -->
+        <!-- Form Pencarian & Filter Tahun Terbit (Soal 1a) -->
         <form action="/buku.php" method="GET" class="mb-4">
-            <div class="input-group">
-                <input
-                    type="text"
-                    name="q"
-                    class="form-control"
-                    placeholder="Cari judul, pengarang, atau penerbit buku..."
-                    value="<?= htmlspecialchars($keyword) ?>"
-                >
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control"
+                        placeholder="Cari judul, pengarang, atau penerbit buku..."
+                        value="<?= htmlspecialchars($keyword) ?>"
+                    >
+                </div>
 
-                <button type="submit" class="btn btn-primary">
-                    Cari
-                </button>
+                <div class="col-md-3">
+                    <input
+                        type="number"
+                        name="tahun"
+                        class="form-control"
+                        min="1900"
+                        max="2100"
+                        placeholder="Terbit setelah tahun (mis. 2020)"
+                        value="<?= htmlspecialchars($tahunInput) ?>"
+                    >
+                </div>
 
-                <?php if ($keyword !== ''): ?>
-                    <a href="/buku.php" class="btn btn-outline-secondary">
-                        Reset
-                    </a>
-                <?php endif; ?>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1">
+                        Filter / Cari
+                    </button>
+
+                    <?php if ($adaFilter): ?>
+                        <a href="/buku.php" class="btn btn-outline-secondary">
+                            Reset
+                        </a>
+                    <?php endif; ?>
+                </div>
             </div>
         </form>
 
-        <?php if ($keyword !== ''): ?>
+        <?php if ($adaFilter): ?>
             <p class="text-muted small mb-3">
-                Hasil pencarian untuk:
-                <strong><?= htmlspecialchars($keyword) ?></strong>
-                (<?= $totalBuku ?> buku ditemukan)
+                Menampilkan <?= $totalBuku ?> buku
+                <?php if ($keyword !== ''): ?>
+                    dengan kata kunci <strong><?= htmlspecialchars($keyword) ?></strong>
+                <?php endif; ?>
+                <?php if ($tahunSetelah !== null): ?>
+                    yang terbit setelah tahun <strong><?= $tahunSetelah ?></strong>
+                <?php endif; ?>
+                (diurutkan dari tahun terbaru).
             </p>
         <?php endif; ?>
 
@@ -229,8 +252,8 @@ $totalDipinjam = array_sum(array_column($daftarBuku, 'sedang_dipinjam'));
                     <?php else: ?>
                         <tr>
                             <td colspan="10" class="text-center text-muted py-4">
-                                <?php if ($keyword !== ''): ?>
-                                    Buku dengan kata kunci tersebut tidak ditemukan.
+                                <?php if ($adaFilter): ?>
+                                    Buku dengan kriteria filter tersebut tidak ditemukan.
                                 <?php else: ?>
                                     Belum ada data buku.
                                 <?php endif; ?>
