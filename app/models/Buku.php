@@ -1,4 +1,3 @@
-
 <?php
 
 class Buku
@@ -10,8 +9,8 @@ class Buku
         $this->pdo = $pdo;
     }
 
-    // Mengambil seluruh data buku dengan pencarian dan perhitungan stok
-    public function getAll(string $keyword = ''): array
+    // Mengambil seluruh data buku dengan pencarian, filter tahun terbit, dan perhitungan stok
+    public function getAll(string $keyword = '', ?int $tahunSetelah = null): array
     {
         $sql = "
             SELECT
@@ -43,12 +42,24 @@ class Buku
                 ON b.id_buku = p.id_buku
         ";
 
+        $conditions = [];
+        $params = [];
+
         if ($keyword !== '') {
-            $sql .= "
-                WHERE b.judul LIKE ?
-                   OR b.pengarang LIKE ?
-                   OR b.penerbit LIKE ?
-            ";
+            $conditions[] = "(b.judul LIKE ? OR b.pengarang LIKE ? OR b.penerbit LIKE ?)";
+            $search = '%' . $keyword . '%';
+            $params[] = $search;
+            $params[] = $search;
+            $params[] = $search;
+        }
+
+        if ($tahunSetelah !== null && $tahunSetelah > 0) {
+            $conditions[] = "b.tahun_terbit > ?";
+            $params[] = $tahunSetelah;
+        }
+
+        if (!empty($conditions)) {
+            $sql .= " WHERE " . implode(" AND ", $conditions);
         }
 
         $sql .= "
@@ -59,22 +70,11 @@ class Buku
                 b.penerbit,
                 b.tahun_terbit,
                 b.stok
-            ORDER BY b.id_buku ASC
+            ORDER BY b.tahun_terbit DESC, b.id_buku ASC
         ";
 
         $query = $this->pdo->prepare($sql);
-
-        if ($keyword !== '') {
-            $search = '%' . $keyword . '%';
-
-            $query->execute([
-                $search,
-                $search,
-                $search
-            ]);
-        } else {
-            $query->execute();
-        }
+        $query->execute($params);
 
         return $query->fetchAll(PDO::FETCH_ASSOC);
     }
