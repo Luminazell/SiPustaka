@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/../models/Buku.php';
@@ -12,11 +11,16 @@ class BukuController
         $this->buku = new Buku($pdo);
     }
 
-    // Menampilkan daftar buku dan pencarian
+    // Menampilkan daftar buku, pencarian, dan filter tahun terbit (Soal 1a & 1j)
     public function index(): void
     {
         $keyword = trim($_GET['q'] ?? '');
-        $daftarBuku = $this->buku->getAll($keyword);
+        $tahunInput = trim($_GET['tahun'] ?? '');
+        $tahunSetelah = ($tahunInput !== '' && ctype_digit($tahunInput) && (int)$tahunInput > 0)
+            ? (int)$tahunInput
+            : null;
+
+        $daftarBuku = $this->buku->getAll($keyword, $tahunSetelah);
 
         $title = 'Data Buku | SiPustaka';
         $pageHeading = 'Data Buku';
